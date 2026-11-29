@@ -55,28 +55,39 @@
     .resume-item{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:baseline;gap:16px;padding:9px 0}
     .resume-item dt{color:var(--EjW7V3CJLvO6THGq);font-family:"IBM Plex Mono",monospace;font-size:.68rem;text-transform:uppercase}
     .resume-item dd{min-width:0;color:var(--cYDm3HXglNBZiKrj3WC2UJ);font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
-    .music-dock{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;max-width:700px;margin:26px auto 18px;padding:14px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:#0a0a0b;box-shadow:0 10px 28px rgba(0,0,0,.2)}
-    .music-art{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;background:linear-gradient(145deg,#1a1a1d,#080808);color:#f4f1f5;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-    .music-art svg{width:25px;height:25px}
-    .music-art.is-playing svg{animation:recordSpin 5s linear infinite}
-    @keyframes recordSpin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.music-art.is-playing svg{animation:none}}
-    .music-center{display:grid;gap:10px;min-width:0}
-    .music-dock-top{display:flex;align-items:center;gap:10px;min-width:0}
-    .music-track-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
-    #music-track-name{overflow:hidden;color:#f5f5f5;font-size:.78rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-    #music-track-status{overflow:hidden;color:#d4d4d8;font-size:.66rem;text-overflow:ellipsis;white-space:nowrap}
-    .music-progress-row{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:9px;color:#d4d4d8;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-variant-numeric:tabular-nums}
-    .music-progress-row input{width:100%;height:4px;margin:0;accent-color:#ffffff;cursor:pointer}
-    .music-progress-row input:disabled{cursor:default;opacity:.45}
-    .music-controls{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-    .music-control{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:#111214;color:#f5f5f5;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
-    .music-control:hover{border-color:rgba(255,255,255,.45);background:#1a1a1c;color:#ffffff}
-    .music-control svg{width:16px;height:16px}
-    .music-control:disabled{cursor:not-allowed;opacity:.35}
-    .music-control-play{border-color:#f5f5f5;background:#f5f5f5;color:#0a0a0b}
-    .music-control-play:hover{background:#ffffff;color:#0a0a0b}
-    .music-control-separator{width:1px;height:20px;margin:0 3px;background:rgba(255,255,255,.18)}
+    #view-music{padding-bottom:112px}
+    .music-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .music-track-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(20,20,23,.65);color:var(--cYDm3HXglNBZiKrj3WC2UJ);text-align:left;cursor:pointer;transition:.22s ease}
+    .music-track-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.24);background:rgba(30,30,34,.9)}
+    .music-track-card.is-active{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+    .music-track-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .music-track-idx{width:24px;text-align:center;font-size:.78rem;color:var(--EjW7V3CJLvO6THGq)}
+    .music-track-name{font-size:.94rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .music-track-badge{font-size:.72rem;color:var(--EjW7V3CJLvO6THGq)}
+    .music-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.music-eq span{width:2.5px;background:#fff;border-radius:2px;animation:eqBounce .8s ease-in-out infinite alternate}.music-eq span:nth-child(1){height:6px}.music-eq span:nth-child(2){height:13px;animation-delay:.2s}.music-eq span:nth-child(3){height:9px;animation-delay:.4s}@keyframes eqBounce{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+    .music-now-card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(calc(100vw - 32px),664px);z-index:2500;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.11);background:rgba(16,17,21,.88);backdrop-filter:blur(20px);box-shadow:0 18px 48px rgba(0,0,0,.72)}
+    .music-now-card[hidden]{display:none}
+    .music-card-head{display:flex;align-items:center;gap:14px}.music-card-cover{width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.12);flex-shrink:0}.music-card-titles{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.music-now-title{font-size:.96rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.music-now-sub{font-size:.82rem;color:var(--EjW7V3CJLvO6THGq)}
+    .music-toggle-size-btn,.music-vol-icon-btn,.music-ctrl-btn,.music-play-btn{display:inline-flex;align-items:center;justify-content:center;border:0;color:var(--cYDm3HXglNBZiKrj3WC2UJ);cursor:pointer}.music-toggle-size-btn{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}.music-toggle-size-btn svg,.music-ctrl-btn svg,.music-vol-icon-btn svg,.music-play-btn svg{width:18px;height:18px}
+    .music-card-progress{display:flex;flex-direction:column;gap:6px}.music-time-row{display:flex;justify-content:space-between}.music-now-time{font-size:.76rem;color:var(--EjW7V3CJLvO6THGq);font-variant-numeric:tabular-nums}.music-seek-bar{width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.12);cursor:pointer;overflow:hidden}.music-seek-fill{width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.7),#fff)}
+    .music-card-controls{display:flex;align-items:center;justify-content:center;gap:22px}.music-ctrl-btn{width:36px;height:36px;border-radius:10px;background:transparent}.music-play-btn{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1)}.music-now-vol{display:flex;align-items:center;gap:10px;width:100%}.music-vol-icon-btn{background:transparent}.music-card-vol-slider{flex:1;height:4px;accent-color:#fff}
+    .music-now-card.is-mini{flex-direction:row;align-items:center;gap:14px;padding:10px 14px;border-radius:16px}.music-now-card.is-mini .music-card-head{flex:0 1 185px;min-width:0;gap:10px}.music-now-card.is-mini .music-card-cover{width:38px;height:38px;border-radius:9px}.music-now-card.is-mini .music-now-sub,.music-now-card.is-mini #music-time-rem{display:none}.music-now-card.is-mini .music-card-progress{flex:1;min-width:80px}.music-now-card.is-mini .music-card-controls{gap:6px}.music-now-card.is-mini .music-ctrl-btn{width:30px;height:30px}.music-now-card.is-mini .music-play-btn{width:36px;height:36px;border-radius:10px}.music-now-card.is-mini .music-now-vol{width:96px}.music-now-card.is-mini #music-card-vol-max{display:none}
+    .music-control{position:fixed;left:18px;bottom:18px;z-index:2500;display:inline-flex;align-items:center;gap:0;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(16,17,21,.78);backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 12px rgba(255,255,255,.1);transition:gap .32s ease,padding .32s ease,border-color .32s ease,box-shadow .32s ease}
+    .music-control:hover,.music-control.is-open{box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 18px rgba(255,255,255,.2),0 0 34px rgba(255,255,255,.08)}
+    .music-control.is-open{gap:10px;padding:5px 12px 5px 5px;border-color:rgba(255,255,255,.3)}
+    #bg-music-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;box-shadow:0 0 10px rgba(255,255,255,.16);transition:background .2s ease,box-shadow .25s ease,transform .2s ease}
+    #bg-music-btn:hover{background:rgba(255,255,255,.1);box-shadow:0 0 15px rgba(255,255,255,.34);transform:scale(1.04)}
+    #music-control #bg-music-btn{position:static!important;inset:auto!important;z-index:auto!important;display:flex!important;flex:0 0 36px}
+    #bg-music-btn svg{width:18px;height:18px}
+    #bg-volume-slider{width:0;opacity:0;pointer-events:none;accent-color:#fff;transition:.32s ease}
+    .music-control.is-open #bg-volume-slider{width:104px;opacity:1;pointer-events:auto}
+    #bg-volume-value{display:none;width:32px;font-size:.68rem;color:#d4d4d8;text-align:center;font-variant-numeric:tabular-nums}
+    .music-control.is-open #bg-volume-value{display:block}
+    .theme-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#0a0a0b;color:#f5f5f5;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:background .15s ease,transform .25s ease}
+    .theme-fab:hover{background:#1c1c1f;transform:translateY(-2px) rotate(18deg)}
+    .theme-fab svg{width:16px;height:16px}
+    @media(max-width:480px){.mini-player{left:10px;bottom:10px;padding:6px 14px 6px 6px}.theme-fab{right:10px;bottom:10px;width:34px;height:34px}.music-control{left:10px;bottom:10px}.music-now-card.is-mini{bottom:58px}.music-control.is-open #bg-volume-slider{width:82px}}
+    @media(max-width:360px){.music-control{width:auto;height:auto;flex-basis:auto}}
     @media(max-width:520px){.profile-overview{grid-template-columns:1fr;gap:14px}.bio-clock{align-items:flex-start;margin-top:0;text-align:left}#profile-date{white-space:normal}#bio-clock-time{font-size:1.8rem}}
     @media(max-width:360px){.profile-name{font-size:1.5rem}#profile-date{font-size:.62rem}#bio-clock-time{font-size:1.6rem}}
     @media(max-width:520px){
@@ -87,7 +98,6 @@
       #home .hero-info{gap:6px}
       #home .chips{gap:6px 10px}
     }
-    @media(max-width:600px){.music-dock{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px}.music-art{width:52px;height:52px}.music-center{gap:9px}.music-controls{grid-column:1/-1;justify-content:flex-end}.music-control,.music-choose{width:32px;height:32px;flex-basis:32px}}
     @media(max-width:480px){.resume-item{grid-template-columns:92px minmax(0,1fr);gap:10px}}
 
     /* ---- Loader / enter fallback safety ---- */
@@ -407,6 +417,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a class="nav-link active" href="#/home" data-route="home" aria-label="Home" title="Home"><i data-lucide="home"></i></a></li>
         <li><a class="nav-link" href="#about" data-profile-bio aria-label="Biography" title="Biography"><i data-lucide="contact"></i></a></li>
+        <li><a class="nav-link" href="#/music" data-route="music" aria-label="Music" title="Music"><i data-lucide="music"></i></a></li>
       </ul>
       <div class="navbar-actions">
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -525,32 +536,45 @@
         <li class="reveal">Python</li>
       </ul>
     </section>
-    <section class="music-dock" aria-label="Music player">
-      <span class="music-art" id="music-art" aria-hidden="true"><i data-lucide="disc-3"></i></span>
-      <div class="music-center">
-        <div class="music-dock-top">
-          <div class="music-track-copy" aria-live="polite">
-            <span id="music-track-name">Đang chọn bài...</span>
-            <span id="music-track-status">Playlist Random</span>
-          </div>
-        </div>
-        <div class="music-progress-row">
-          <time id="music-elapsed">0:00</time>
-          <input id="music-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Tua nhạc" disabled />
-          <time id="music-duration">--:--</time>
-        </div>
-      </div>
-      <div class="music-controls">
-        <button class="music-control" id="music-previous" type="button" title="Bài trước" aria-label="Bài trước" disabled><i data-lucide="skip-back"></i></button>
-        <button class="music-control music-control-play" id="music-play" type="button" title="Phát nhạc" aria-label="Phát nhạc" disabled><i data-lucide="play"></i></button>
-        <button class="music-control" id="music-next" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo" disabled><i data-lucide="skip-forward"></i></button>
-        <button class="music-control" id="music-mute" type="button" title="Tắt tiếng" aria-label="Tắt tiếng"><i data-lucide="volume-2"></i></button>
-        <span class="music-control-separator" aria-hidden="true"></span>
-        <button class="music-control" id="theme-btn" type="button" aria-label="Toggle light / dark theme" title="Đổi giao diện sáng/tối"><i data-lucide="sun"></i></button>
-      </div>
-      <audio id="music-audio" preload="auto"></audio>
-    </section>
     </div>
+    <div id="view-music" class="view" hidden>
+      <section class="block fx-in" id="music-section">
+        <div class="stats-divider"></div>
+        <h2 class="stats-header">Music</h2>
+        <div class="music-list stagger" id="music-list"></div>
+      </section>
+    </div>
+    <div class="music-now-card is-mini" id="music-now-card" hidden>
+      <div class="music-card-head">
+        <img class="music-card-cover" src="./avt.png" alt="" aria-hidden="true" />
+        <div class="music-card-titles">
+          <span class="music-now-title" id="music-now-title">Bai nhac 1</span>
+          <span class="music-now-sub">BaoHung</span>
+        </div>
+        <button class="music-toggle-size-btn" id="music-toggle-size" type="button" aria-label="Mo rong hoac thu nho trinh phat"><i data-lucide="chevron-up"></i></button>
+      </div>
+      <div class="music-card-progress">
+        <div class="music-seek-bar" id="music-seek-bar" role="slider" tabindex="0" aria-label="Tua nhac" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="music-seek-fill" id="music-seek-fill"></div></div>
+        <div class="music-time-row"><span class="music-now-time" id="music-time-cur">0:00</span><span class="music-now-time" id="music-time-rem">-0:00</span></div>
+      </div>
+      <div class="music-card-controls">
+        <button class="music-ctrl-btn" id="music-prev-btn" type="button" aria-label="Bai truoc"><i data-lucide="skip-back"></i></button>
+        <button class="music-play-btn" id="music-tab-play" type="button" aria-label="Phat hoac tam dung"><i data-lucide="play"></i></button>
+        <button class="music-ctrl-btn" id="music-next-btn" type="button" aria-label="Bai tiep theo"><i data-lucide="skip-forward"></i></button>
+      </div>
+      <div class="music-now-vol">
+        <button class="music-vol-icon-btn" id="music-card-vol-btn" type="button" aria-label="Tat am"><i data-lucide="volume-2"></i></button>
+        <input class="music-card-vol-slider" id="music-card-vol-slider" type="range" min="0" max="100" value="90" aria-label="Am luong" />
+        <button class="music-vol-icon-btn" id="music-card-vol-max" type="button" aria-label="Am luong toi da"><i data-lucide="volume-2"></i></button>
+      </div>
+    </div>
+    <div class="music-control" id="music-control">
+      <button id="bg-music-btn" type="button" aria-label="Tat hoac bat am thanh"><i data-lucide="volume-2"></i></button>
+      <input id="bg-volume-slider" type="range" min="0" max="100" value="90" aria-label="Am luong nen" />
+      <span id="bg-volume-value">90%</span>
+    </div>
+    <audio id="music-audio" preload="metadata"></audio>
+    <button class="theme-fab" id="theme-btn" type="button" aria-label="Toggle light / dark theme" title="Đổi giao diện sáng/tối"><i data-lucide="sun"></i></button>
 
   </main>
   <footer class="footer">
@@ -580,150 +604,85 @@
   <script>
     (() => {
       const audio = document.querySelector("#music-audio");
-      const trackName = document.querySelector("#music-track-name");
-      const trackStatus = document.querySelector("#music-track-status");
-      const previousButton = document.querySelector("#music-previous");
-      const playButton = document.querySelector("#music-play");
-      const nextButton = document.querySelector("#music-next");
-      const muteButton = document.querySelector("#music-mute");
-      const seek = document.querySelector("#music-seek");
-      const elapsed = document.querySelector("#music-elapsed");
-      const duration = document.querySelector("#music-duration");
-      const art = document.querySelector("#music-art");
+      const playButton = document.querySelector("#music-tab-play");
+      const card = document.querySelector("#music-now-card");
+      const title = document.querySelector("#music-now-title");
+      const list = document.querySelector("#music-list");
+      const seekBar = document.querySelector("#music-seek-bar");
+      const seekFill = document.querySelector("#music-seek-fill");
+      const timeCur = document.querySelector("#music-time-cur");
+      const timeRem = document.querySelector("#music-time-rem");
+      const volume = document.querySelector("#music-card-vol-slider");
+      const volumeButton = document.querySelector("#music-card-vol-btn");
+      const volumeMax = document.querySelector("#music-card-vol-max");
+      const bgMusicControl = document.querySelector("#music-control");
+      const bgMusicButton = document.querySelector("#bg-music-btn");
+      const bgVolumeSlider = document.querySelector("#bg-volume-slider");
+      const bgVolumeValue = document.querySelector("#bg-volume-value");
       const enterScreen = document.querySelector("#enter");
-      if (!audio || !trackName || !trackStatus) return;
+      if (!audio || !playButton || !list) return;
 
       const tracks = [
-        { src: "music/music-1.mp3", name: "Táo - Blue Tequila" },
-        { src: "music/music-2.mp3", name: "Thắng - Trước Khi Em Tồn Tại" },
-        { src: "music/music-3.mp3", name: "QNT - Em Làm Gì Mua Dịch" },
-        { src: "music/music-4.mp3", name: "Ngọt - Cho Tôi Đi Theo" },
-        { src: "music/music-5.mp3", name: "Obito - Đánh Đổi" },
-        { src: "music/music-6.mp3", name: "Winno - Muốn Anh Đau" }
+        { title: "Bai nhac 1", src: "music/music-1.mp3" },
+        { title: "Bai nhac 2", src: "music/music-2.mp3" },
+        { title: "Bai nhac 3", src: "music/music-3.mp3" },
+        { title: "Bai nhac 4", src: "music/music-4.mp3" },
+        { title: "Bai nhac 5", src: "music/music-5.mp3" },
+        { title: "Bai nhac 6", src: "music/music-6.mp3" }
       ];
-      let trackIndex = -1;
+      let trackIndex = 0;
       let playbackRequested = false;
-      let shuffleBag = [];
-      let history = [];
-      let historyIndex = -1;
+      let lastVolume = 90;
 
-      function buildShuffleBag(excludeIndex) {
-        const bag = tracks
-          .map((_, index) => index)
-          .filter((index) => index !== excludeIndex);
-
-        for (let index = bag.length - 1; index > 0; index -= 1) {
-          const swapIndex = Math.floor(Math.random() * (index + 1));
-          [bag[index], bag[swapIndex]] = [bag[swapIndex], bag[index]];
-        }
-
-        return bag;
+      function setIcon(icon, label) {
+        playButton.innerHTML = `<i data-lucide="${icon}"></i>`;
+        playButton.setAttribute("aria-label", label);
+        playButton.title = label;
+        window.lucide?.createIcons({ nodes: [playButton] });
       }
 
-      function nextRandomIndex() {
-        if (!shuffleBag.length) {
-          shuffleBag = buildShuffleBag(trackIndex);
-        }
-
-        const nextIndex = shuffleBag.pop();
-        if (nextIndex !== undefined) return nextIndex;
-
-        shuffleBag = buildShuffleBag(-1);
-        return shuffleBag.pop();
-      }
-
-      function rememberRandomTrack() {
-        const nextIndex = nextRandomIndex();
-        if (nextIndex === undefined) return;
-
-        history = history.slice(0, historyIndex + 1);
-        history.push(nextIndex);
-        historyIndex = history.length - 1;
-        trackIndex = nextIndex;
-      }
-
-      function formatTime(seconds) {
-        if (!Number.isFinite(seconds)) return "0:00";
-        const wholeSeconds = Math.floor(seconds);
-        return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`;
-      }
-
-      function displayTrackName(name) {
-        if (!name) return "Unknown track";
-        const cleanName = name.replace(/\.[^.]+$/, "");
-        return cleanName.replace(/^music[-_]?/i, "");
-      }
-
-      function updateProgress() {
-        if (!seek || !elapsed || !duration) return;
-        const total = Number.isFinite(audio.duration) ? audio.duration : 0;
-        seek.max = String(Math.max(total, 1));
-        seek.value = String(Math.min(audio.currentTime || 0, total || 1));
-        seek.disabled = total <= 0;
-        elapsed.textContent = formatTime(audio.currentTime || 0);
-        duration.textContent = total ? formatTime(total) : "--:--";
-      }
-
-      function setIcon(button, icon, label) {
-        button.innerHTML = `<i data-lucide="${icon}"></i>`;
-        button.setAttribute("aria-label", label);
-        button.title = label;
-        window.lucide?.createIcons({ nodes: [button] });
-      }
-
-      function showTrack() {
+      function loadTrack() {
         const track = tracks[trackIndex];
         if (!track) return;
         audio.src = track.src;
         audio.load();
-        trackName.textContent = displayTrackName(track.name);
-        trackStatus.textContent = `Ngẫu nhiên · ${trackIndex + 1}/${tracks.length}`;
-        previousButton.disabled = tracks.length < 2;
-        nextButton.disabled = tracks.length < 2;
-        playButton.disabled = true;
-        if (seek) seek.disabled = true;
-        if (elapsed) elapsed.textContent = "0:00";
-        if (duration) duration.textContent = "--:--";
+        title.textContent = track.title;
+        list.querySelectorAll(".music-track-card").forEach((item, index) => {
+          item.classList.toggle("is-active", index === trackIndex);
+          item.querySelector(".music-track-badge").innerHTML = index === trackIndex
+            ? '<span class="music-eq" aria-label="Dang phat"><span></span><span></span><span></span></span>'
+            : "MP3";
+        });
+      }
+
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return "0:00";
+        const value = Math.max(0, Math.floor(seconds));
+        return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
       }
 
       async function playTrack() {
         try {
           await audio.play();
-          setIcon(playButton, "pause", "Dừng nhạc");
-          trackStatus.textContent = `Ngẫu nhiên · ${trackIndex + 1}/${tracks.length}`;
         } catch {
-          audio.pause();
-          setIcon(playButton, "play", "Phát nhạc");
-          trackStatus.textContent = "Không phát được file này";
+          setIcon("play", "Phát nhạc");
         }
       }
 
       function requestPlayback() {
         if (playbackRequested) return;
         playbackRequested = true;
-        trackStatus.textContent = "Loading...";
 
         if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
           playTrack();
           return;
         }
 
-        audio.load();
       }
 
-      function stepTrack(direction) {
-        if (tracks.length < 2) return;
-
-        if (direction < 0 && historyIndex > 0) {
-          historyIndex -= 1;
-          trackIndex = history[historyIndex];
-          showTrack();
-          playTrack();
-          return;
-        }
-
-        rememberRandomTrack();
-        showTrack();
+      function changeTrack(delta) {
+        trackIndex = (trackIndex + delta + tracks.length) % tracks.length;
+        loadTrack();
         playTrack();
       }
 
@@ -731,47 +690,115 @@
         if (audio.paused) playTrack();
         else audio.pause();
       });
-      previousButton.addEventListener("click", () => stepTrack(-1));
-      nextButton.addEventListener("click", () => stepTrack(1));
-      seek?.addEventListener("input", () => {
-        if (Number.isFinite(audio.duration)) {
-          audio.currentTime = Number(seek.value);
-          updateProgress();
-        }
-      });
-      audio.addEventListener("timeupdate", updateProgress);
-      audio.addEventListener("durationchange", updateProgress);
-      audio.addEventListener("loadedmetadata", updateProgress);
+      document.querySelector("#music-prev-btn")?.addEventListener("click", () => changeTrack(-1));
+      document.querySelector("#music-next-btn")?.addEventListener("click", () => changeTrack(1));
+      audio.addEventListener("ended", () => changeTrack(1));
       audio.addEventListener("canplay", () => {
-        playButton.disabled = false;
-        trackStatus.textContent = `Ngẫu nhiên · ${trackIndex + 1}/${tracks.length}`;
         if (playbackRequested) playTrack();
       });
-      audio.addEventListener("error", () => {
-        trackName.textContent = tracks[trackIndex] ? displayTrackName(tracks[trackIndex].name) : "Không tải được nhạc";
-        trackStatus.textContent = "Kiểm tra file MP3 trong thư mục trang web";
-        playButton.disabled = true;
-        if (seek) seek.disabled = true;
-      });
-      audio.addEventListener("ended", () => stepTrack(1));
       audio.addEventListener("pause", () => {
-        setIcon(playButton, "play", "Phát nhạc");
-        art?.classList.remove("is-playing");
+        setIcon("play", "Phát nhạc");
       });
       audio.addEventListener("play", () => {
-        setIcon(playButton, "pause", "Dừng nhạc");
-        art?.classList.add("is-playing");
+        setIcon("pause", "Dừng nhạc");
       });
-      muteButton.addEventListener("click", () => {
-        audio.muted = !audio.muted;
-        setIcon(muteButton, audio.muted ? "volume-x" : "volume-2", audio.muted ? "Bật tiếng" : "Tắt tiếng");
+      audio.addEventListener("timeupdate", () => {
+        const duration = audio.duration || 0;
+        const progress = duration ? (audio.currentTime / duration) * 100 : 0;
+        seekFill.style.width = `${progress}%`;
+        seekBar.setAttribute("aria-valuenow", String(Math.round(progress)));
+        timeCur.textContent = formatTime(audio.currentTime);
+        timeRem.textContent = `-${formatTime(duration - audio.currentTime)}`;
       });
+      seekBar.addEventListener("click", (event) => {
+        if (!audio.duration) return;
+        const rect = seekBar.getBoundingClientRect();
+        audio.currentTime = ((event.clientX - rect.left) / rect.width) * audio.duration;
+      });
+      seekBar.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + (event.key === "ArrowRight" ? 5 : -5)));
+      });
+      volume.addEventListener("input", () => {
+        const value = Number(volume.value);
+        audio.volume = value / 100;
+        if (value > 0) lastVolume = value;
+      });
+      volumeButton.addEventListener("click", () => {
+        if (Number(volume.value) > 0) {
+          lastVolume = Number(volume.value);
+          volume.value = "0";
+          audio.volume = 0;
+        } else {
+          volume.value = String(lastVolume || 90);
+          audio.volume = (lastVolume || 90) / 100;
+        }
+      });
+      volumeMax.addEventListener("click", () => {
+        volume.value = "100";
+        audio.volume = 1;
+      });
+
+      function syncBackgroundVolume(value) {
+        const next = Math.max(0, Math.min(100, Number(value) || 0));
+        audio.volume = next / 100;
+        volume.value = String(next);
+        bgVolumeSlider.value = String(next);
+        bgVolumeValue.textContent = `${next}%`;
+        if (next > 0) lastVolume = next;
+        bgMusicButton.innerHTML = `<i data-lucide="${next === 0 ? "volume-x" : next < 50 ? "volume-1" : "volume-2"}"></i>`;
+        window.lucide?.createIcons({ nodes: [bgMusicButton] });
+      }
+      bgMusicButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        bgMusicControl.classList.toggle("is-open");
+      });
+      bgVolumeSlider.addEventListener("input", () => syncBackgroundVolume(bgVolumeSlider.value));
+      document.addEventListener("pointerdown", (event) => {
+        if (bgMusicControl.classList.contains("is-open") && !bgMusicControl.contains(event.target)) {
+          bgMusicControl.classList.remove("is-open");
+        }
+      });
+
+      list.innerHTML = tracks.map((track, index) => `
+        <button class="music-track-card" type="button" data-track="${index}">
+          <span class="music-track-left"><span class="music-track-idx">${String(index + 1).padStart(2, "0")}</span><span class="music-track-name">${track.title}</span></span>
+          <span class="music-track-badge">MP3</span>
+        </button>`).join("");
+      list.querySelectorAll(".music-track-card").forEach((item) => {
+        item.addEventListener("click", () => {
+          trackIndex = Number(item.dataset.track);
+          loadTrack();
+          playTrack();
+        });
+      });
+
+      function switchTab(route) {
+        const home = document.querySelector("#view-home");
+        const music = document.querySelector("#view-music");
+        const isMusic = route === "music";
+        home.hidden = isMusic;
+        music.hidden = !isMusic;
+        card.hidden = !isMusic;
+        document.querySelectorAll("[data-route]").forEach((link) => link.classList.toggle("active", link.dataset.route === route));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-route]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          switchTab(link.dataset.route);
+        });
+      });
+      document.querySelector("#music-toggle-size")?.addEventListener("click", () => card.classList.toggle("is-mini"));
+
+      audio.volume = 0.9;
       enterScreen?.addEventListener("click", requestPlayback);
       enterScreen?.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") requestPlayback();
       });
-      rememberRandomTrack();
-      showTrack();
+
+      loadTrack();
     })();
   </script>
   <div id="custom-cursor-ring" aria-hidden="true"></div>
@@ -812,7 +839,7 @@
         ring.style.transform = "translate(-50%, -50%) scale(1)";
       });
 
-      var hoverSelector = "a, button, .enter, .nav-link, .social-card, .music-control, [role='button'], input[type='range']";
+      var hoverSelector = "a, button, .enter, .nav-link, .social-card, .mini-player-btn, .theme-fab, [role='button'], input[type='range']";
 
       document.addEventListener("mouseover", function (e) {
         if (e.target.closest && e.target.closest(hoverSelector)) {
