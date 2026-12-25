@@ -629,16 +629,18 @@
         { title: "Bai nhac 4", src: "music/music-4.mp3" },
         { title: "Bai nhac 5", src: "music/music-5.mp3" },
         { title: "Bai nhac 6", src: "music/music-6.mp3" }
-      ];
-      let trackIndex = 0;
-      let playbackRequested = false;
-      let lastVolume = 90;
+       ];
+       let trackIndex = Math.floor(Math.random() * tracks.length);
+       let playbackRequested = false;
+       let lastVolume = 90;
 
-      function setIcon(icon, label) {
-        playButton.innerHTML = `<i data-lucide="${icon}"></i>`;
-        playButton.setAttribute("aria-label", label);
-        playButton.title = label;
-        window.lucide?.createIcons({ nodes: [playButton] });
+       function getRandomTrackIndex(current) {
+        if (tracks.length <= 1) return current;
+        let next;
+        do {
+          next = Math.floor(Math.random() * tracks.length);
+        } while (next === current);
+        return next;
       }
 
       function loadTrack() {
@@ -680,8 +682,8 @@
 
       }
 
-      function changeTrack(delta) {
-        trackIndex = (trackIndex + delta + tracks.length) % tracks.length;
+     function changeTrack() {
+        trackIndex = getRandomTrackIndex(trackIndex);
         loadTrack();
         playTrack();
       }
